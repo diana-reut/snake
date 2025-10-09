@@ -149,6 +149,9 @@ class SnakeBoard:
     def get_board(self):
         return self.__board
 
+    def change_direction(self, direction):
+        self.__direction = direction
+
     @property
     def n(self):
         return self.__n

@@ -7,6 +7,7 @@ from game import SnakeGame
 class UI:
     def __init__(self, game):
         pygame.init()
+        #we will create a timer so that the snake will also move on its own
         self.__game = game
         self.__n = game.n
         self.__nr_apples = game.nr_of_apples
@@ -14,6 +15,7 @@ class UI:
         self.screen = pygame.display.set_mode((self.__n * self.cell_size, self.__n * self.cell_size))
         pygame.display.set_caption("Snake Game")
         self.font = pygame.font.SysFont(None, 70)
+        self.timer_started = False
         self.running = True
         self.game_over = False
         self.colors = {
@@ -47,13 +49,16 @@ class UI:
 
     def handle_keydown(self, event):
         if event.key == pygame.K_UP:
-            self.__game.up()
+            self.__game.change_direction("up")
         elif event.key == pygame.K_DOWN:
-            self.__game.down()
+            self.__game.change_direction("down")
         elif event.key == pygame.K_LEFT:
-            self.__game.left()
+            self.__game.change_direction("left")
         elif event.key == pygame.K_RIGHT:
-            self.__game.right()
+            self.__game.change_direction("right")
+        if not self.timer_started:
+            self.timer_started = True
+            pygame.time.set_timer(pygame.USEREVENT, 300)
 
     def run(self):
         while self.running:
@@ -69,5 +74,12 @@ class UI:
                         self.draw_game_over()
                     except Exception as e:
                         print(e)
+                elif event.type == pygame.USEREVENT:
+                    try:
+                        self.__game.move()
+                    except BoardError as be:
+                        self.game_over = True
+                        pygame.display.set_caption("Game Over!")
+                        self.draw_game_over()
             self.draw_board()
         pygame.quit()

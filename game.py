@@ -6,6 +6,9 @@ class SnakeGame:
     def __init__(self, n , nr_apples):
         self.__board = SnakeBoard(n, nr_apples)
 
+    def change_direction(self, direction):
+        self.__board.change_direction(direction)
+
     def move(self):
         self.__board.move()
 
